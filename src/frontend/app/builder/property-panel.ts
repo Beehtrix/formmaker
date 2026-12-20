@@ -155,7 +155,7 @@ export class PropertyPanel {
     }
   }
 
-  /** Puts back the checkbox when the transition did not happen on the same question. */
+  /** Unchecks the checkbox when the same question in the same form is still shown. */
   private restoreCheckbox(
     elementId: string,
     formId: string,

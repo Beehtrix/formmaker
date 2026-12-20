@@ -49,6 +49,12 @@ describe('PropertyPanel readonly questions', () => {
     return box!.querySelector('input[type="checkbox"]')! as HTMLInputElement;
   };
 
+  const requiredInput = (): HTMLInputElement => {
+    const boxes = [...fixture.nativeElement.querySelectorAll('mat-checkbox')] as HTMLElement[];
+    const box = boxes.find((b) => b.textContent?.includes('panel.required'));
+    return box!.querySelector('input[type="checkbox"]')! as HTMLInputElement;
+  };
+
   const dialogButtons = (): HTMLButtonElement[] => [
     ...fixture.nativeElement.querySelectorAll('fm-confirm-dialog button'),
   ];
@@ -122,6 +128,28 @@ describe('PropertyPanel readonly questions', () => {
     expect(calls).toEqual(['readonly:q1']);
     expect(updateElement).not.toHaveBeenCalled();
     expect(makeReadonly).toHaveBeenCalledWith('q1');
+  });
+
+  it('disables the required toggle and validation editor while saving readonly', async () => {
+    let finish!: () => void;
+    makeReadonly.mockImplementationOnce(() => new Promise<void>((resolve) => (finish = resolve)));
+    show(question({ required: true, validations: [rule] }));
+    readonlyInput().click();
+    fixture.detectChanges();
+    dialogButtons()[1].click();
+    fixture.detectChanges();
+
+    expect(requiredInput().disabled).toBe(true);
+    const editor = fixture.nativeElement.querySelector('fm-validation-editor') as HTMLElement;
+    expect(editor.querySelector('mat-select')!.getAttribute('aria-disabled')).toBe('true');
+    const controls = [...editor.querySelectorAll('input, textarea, button')] as HTMLInputElement[];
+    expect(controls.length).toBeGreaterThan(0);
+    expect(controls.every((control) => control.disabled)).toBe(true);
+
+    finish();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(requiredInput().disabled).toBe(false);
   });
 
   it('keeps the question editable when the prompt is cancelled', async () => {

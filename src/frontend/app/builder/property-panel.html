@@ -187,6 +187,7 @@
           @if (has(el, 'required') && !el.readonly) {
             <mat-checkbox
               [checked]="el.required ?? false"
+              [disabled]="savingReadonly()"
               (change)="patch({ required: $event.checked })"
             >
               {{ i18n.t('panel.required') }}
@@ -339,7 +340,11 @@
         }
       </div>
       @if (has(el, 'validations') && !el.readonly) {
-        <fm-validation-editor [validations]="el.validations" [element]="el"></fm-validation-editor>
+        <fm-validation-editor
+          [validations]="el.validations"
+          [element]="el"
+          [disabled]="savingReadonly()"
+        ></fm-validation-editor>
       }
     </div>
   } @else {

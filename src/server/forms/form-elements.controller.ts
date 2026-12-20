@@ -96,10 +96,7 @@ export class FormElementsController {
     );
   }
 
-  /**
-   * Makes a question read only, clearing `required` and its validation rules in the same
-   * save; unlike the element PATCH it cannot leave a half-applied transition behind.
-   */
+  /** Makes a question read only, clearing `required` and its validation rules in one save. */
   @Post(':elementId/readonly')
   @HttpCode(200)
   makeReadonly(

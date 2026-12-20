@@ -445,7 +445,7 @@ export class FormService {
     });
     if (!parsed.success) {
       throw new BadRequestException({
-        error: `invalid patch for element ${elementId}`,
+        error: `could not make element ${elementId} readonly`,
         details: parsed.error.issues,
       });
     }
