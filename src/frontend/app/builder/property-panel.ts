@@ -120,13 +120,21 @@ export class PropertyPanel {
 
   /**
    * Turning readonly on hides the required toggle and the validation editor and
-   * permanently deletes the question's validation rules, so it asks first. The write
-   * itself is one atomic server call to the captured question (see `makeReadonly`).
+   * permanently deletes the question's validation rules. If there is nothing to delete
+   * (not required, no rules) it sets readonly directly; otherwise it asks first and
+   * makes the captured question readonly in one atomic server call (see `makeReadonly`).
    */
   setReadonly(readonly: boolean, source?: MatCheckboxChange['source']): void {
     const el = this.sel();
     if (!readonly) {
       this.patch({ readonly: false });
+      return;
+    }
+    const required = has(el, 'required') && el.required === true;
+    const ruleCount =
+      has(el, 'validations') && Array.isArray(el.validations) ? el.validations.length : 0;
+    if (!required && ruleCount === 0) {
+      this.patch({ readonly: true });
       return;
     }
     this.pendingReadonly.set({ elementId: el.id, formId: this.store().form().id, source });

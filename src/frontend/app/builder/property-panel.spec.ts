@@ -165,7 +165,17 @@ describe('PropertyPanel readonly questions', () => {
     expect(fixture.nativeElement.querySelector('fm-confirm-dialog')).toBeNull();
   });
 
-  it('still asks when the snapshot has no rules and uses the single readonly call', async () => {
+  it('sets readonly directly without a prompt when nothing would be cleared', async () => {
+    show(question({ required: false, validations: [] }));
+    readonlyInput().click();
+    await fixture.whenStable();
+
+    expect(calls).toEqual(['patch:{"readonly":true}']);
+    expect(makeReadonly).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('fm-confirm-dialog')).toBeNull();
+  });
+
+  it('still asks when only required would be cleared', async () => {
     show(question({ required: true }));
     readonlyInput().click();
     fixture.detectChanges();

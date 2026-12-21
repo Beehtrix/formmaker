@@ -290,7 +290,7 @@ const de: typeof en = {
   'panel.readonlyConfirmTitle': 'Frage schreibgeschützt machen?',
   'panel.readonlyConfirmText':
     'Wenn diese Frage schreibgeschützt wird, werden ihre Validierungsregeln dauerhaft gelöscht und Pflichtfeld wird entfernt. Dies kann nicht rückgängig gemacht werden.',
-  'panel.readonlyConfirmLabel': 'Nur lesen',
+  'panel.readonlyConfirmLabel': 'Schreibschutz aktivieren',
   'panel.width': 'Breite',
   'panel.options': 'Optionen',
   'panel.optionLabel': 'Bezeichnung',
